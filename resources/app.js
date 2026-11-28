@@ -133,7 +133,7 @@ if (solveButton && calculator) {
     if (selectElement.value === "standard") {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
       let a = parseFloat(document.getElementById("input-a").value);
-      if (isNaN(a)) {
+      if (isNaN(a) || a === 0) {
         a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
       }
 
@@ -180,7 +180,7 @@ if (solveButton && calculator) {
     } else if (selectElement.value === "vertex") {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
       let a = parseFloat(document.getElementById("vertex-a").value);
-      if (isNaN(a)) {
+      if (isNaN(a) || a === 0) {
         a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
       }
 
@@ -224,8 +224,8 @@ if (solveButton && calculator) {
       }
     } else if (selectElement.value === "factored") {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
-      let a = parseFloat(document.getElementById("vertex-a").value);
-      if (isNaN(a)) {
+      let a = parseFloat(document.getElementById("factored-a").value);
+      if (isNaN(a) || a === 0) {
         a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
       }
 
@@ -273,9 +273,24 @@ function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+// taken from Medium article
+function gcf(a, b) {
+  let gcf = 1;
+
+  for (let i = 1; i <= Math.min(a, b); i++) {
+    if (a % i === 0 && b % i === 0) {
+      gcf = i;
+    }
+  }
+
+  return gcf;
+}
+
 // function to create and format quadratics problem passed on entered difficulty level
 function createProblem(difficulty) {
   let a;
+  let b;
+  let c;
   let root1;
   let root2;
 
@@ -283,23 +298,64 @@ function createProblem(difficulty) {
     a = 1;
     root1 = getRandomInt(1, 6);
     root2 = getRandomInt(1, 6);
+    // vieta's formulas
+    b = -1 * (root1 + root2);
+    c = root1 * root2;
   } else if (difficulty === "medium") {
     a = 1;
     root1 = getRandomInt(-9, 9);
     root2 = getRandomInt(-9, 9);
+    // vieta's formulas
+    b = -1 * (root1 + root2);
+    c = root1 * root2;
   } else if (difficulty === "spicy") {
-    a = getRandomInt(2, 4);
-    root1 = getRandomInt(-9, 9);
-    root2 = getRandomInt(-9, 9);
-  } else if (difficulty === "hardcore") {
-    a = getRandomInt(3, 7);
-    root1 = getRandomInt(-12, 12);
-    root2 = getRandomInt(-12, 12);
-  }
+    // equation (p*x - num1)(x - num2) for one fractional root
+    let p = getRandomInt(2, 4);
+    let num1 = getRandomInt(-9, 9);
 
-  // rearranging Vieta's formula to obtain b and c terms of standard form of quadratic (- b/a = sum of roots, c/a = product of roots -> b = -a * sum of roots, c = a * product of roots)
-  const b = -a * (root1 + root2);
-  const c = a * (root1 * root2);
+    while (num1 === 0 || gcf(p, num1) !== 1) {
+      // need to be coprime and cannot be 0 as then no fractional root
+      num1 = getRandomInt(-9, 9);
+    }
+
+    let num2 = getRandomInt(-9, 9);
+
+    // a term after expanding = p * 1 = p
+    a = p;
+    // b term after expanding = - (num2 * p + num1)
+    b = -1 * (num2 * p + num1);
+    // c term after expanding = num1 * num2
+    c = num1 * num2;
+
+    root1 = num1 / p; // zero product property on the first term of the equation above
+    root2 = num2; // zero product property on the second term of the equation above
+  } else if (difficulty === "hardcore") {
+    // equation (p*x - num1)(q*x - num2) for two fractional roots
+    let p = getRandomInt(3, 7);
+    let q = getRandomInt(3, 7);
+    let num1 = getRandomInt(-12, 12);
+    let num2 = getRandomInt(-12, 12);
+
+    while (num1 === 0 || gcf(p, num1) !== 1) {
+      // need to be coprime and cannot be 0 as then no fractional root
+      num1 = getRandomInt(-12, 12);
+    }
+
+    while (num2 === 0 || gcf(p, num2) !== 1) {
+      // need to be coprime and cannot be 0 as then no fractional root
+      num2 = getRandomInt(-12, 12);
+    }
+
+    // a term after expanding = p * q
+    a = p * q;
+    // b term after expanding = - (num2 * p + num1 * q)
+    b = -1 * (num2 * p + num1 * q);
+    // c term after expanding = num1 * num2
+    c = num1 * num2;
+
+    root1 = num1 / p;
+    root2 = num2 / q;
+  }
 
   let aTerm;
   // defaulting to empty in case value is 0
@@ -332,6 +388,10 @@ function createProblem(difficulty) {
   const equation = `${aTerm}${bTerm}${cTerm} = 0`;
 
   let returnRoots;
+
+  // rounding to 4 decimal places as instructed for the user
+  root1 = Math.round(root1 * 10000) / 10000;
+  root2 = Math.round(root2 * 10000) / 10000;
 
   // returning roots in ascending order/sorted to easily check answers after each question
   if (root1 > root2) {
@@ -418,9 +478,9 @@ function showQuestion() {
   currentQuestionArea.innerHTML = `
     <p class="very-small-size">Find the roots (x-intercepts) of: <strong>${problem.equation}</strong></p>
     <label class="very-small-size">x₁ = </label>
-    <input type="number" id="current-root1" class="very-small-size" style="width: 60px;" value="${savedAnswer.root1}" />
+    <input id="current-root1" class="very-small-size" style="width: 60px;" value="${savedAnswer.root1}" />
     <label class="very-small-size">x₂ = </label>
-    <input type="number" id="current-root2" class="very-small-size" style="width: 60px;" value="${savedAnswer.root2}" />
+    <input id="current-root2" class="very-small-size" style="width: 60px;" value="${savedAnswer.root2}" />
   `;
 
   // hiding previous button on first question as doesn't make sense to have negative questions
@@ -534,11 +594,28 @@ function gradeQuiz(outOfTime) {
   `;
 }
 
+function parseFractionalInput(input) {
+  if (input.indexOf("/") >= 0) {
+    const slashIndex = input.indexOf("/");
+    const part1 = input.substring(0, slashIndex);
+    const part2 = input.substring(slashIndex + 1);
+
+    return parseFloat(part1) / parseFloat(part2);
+  }
+
+  return parseFloat(input);
+}
+
 function checkAnswer(problem, index) {
   saveCurrentAnswer();
 
-  const gottenRoot1 = parseInt(userResponses[index].root1);
-  const gottenRoot2 = parseInt(userResponses[index].root2);
+  const gottenRoot1 =
+    Math.round(parseFractionalInput(userResponses[index].root1) * 10000) /
+    10000;
+  const gottenRoot2 =
+    Math.round(parseFractionalInput(userResponses[index].root2) * 10000) /
+    10000;
+
   let returnRoots;
 
   // sorting roots to match with sorting of answers to each problem in making them above
