@@ -51,6 +51,8 @@ The size of the numerical value held by a variable.
   `In general, a perfect square is a value that can be represented only by the square of another value. Numerically, an example could be 25, which is exactly 5 squared. \n\nAlgebraically, this involves only a single term, like (x + 2) or (3x - 23), being squared to produce a polynomial that is a perfect square of the term used.`,
   `Remember, keeping the equation balanced!`,
   `A factor is a value shared by every term in the equation, allowing it to be multiplied out to allow the remaining terms to be simplified without the common term. More colloquially known as "taking out."`,
+  `A factor is the term that has been factored out. In the case of this example, the factor of the entire equation is 2, since again it can be factored out of every term in the function.`,
+  `The coordinate plane we all know, that you can allow you to visualize graphs physically.`,
 ];
 
 const alertBox = document.getElementById("customAlertBox");
