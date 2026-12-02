@@ -93,28 +93,33 @@ const calcElement = document.getElementById("calculator");
 let calculator = null;
 
 if (calcElement) {
-  calculator = Desmos.GraphingCalculator(calcElement);
+  calculator = Desmos.GraphingCalculator(calcElement, {
+    expressions: false, // hiding the desmos sidebar to force users to use my code elements to graph functions instead of just desmos
+  });
 }
 
 if (selectElement) {
   selectElement.addEventListener("change", (event) => {
-    // showing the standard form div if value is standard form
     if (event.target.value === "standard") {
+      // showing the standard form div if selected value is standard form
       standardDiv.hidden = false;
       vertexDiv.hidden = true;
       factoredDiv.hidden = true;
       solveButton.hidden = false;
     } else if (event.target.value === "vertex") {
+      // showing the vertex form div if selected value is vertex form
       standardDiv.hidden = true;
       vertexDiv.hidden = false;
       factoredDiv.hidden = true;
       solveButton.hidden = false;
     } else if (event.target.value === "factored") {
+      // showing the factored form div if selected value is factored form
       standardDiv.hidden = true;
       vertexDiv.hidden = true;
       factoredDiv.hidden = false;
       solveButton.hidden = false;
     } else {
+      // showing nothing if nothing has been selected yet
       standardDiv.hidden = true;
       vertexDiv.hidden = true;
       factoredDiv.hidden = true;
