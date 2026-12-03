@@ -33,10 +33,11 @@
     </h2>
     <h4 class="medium-small-size">What is a quadratic?</h4>
 
-    <!-- custom alerts - inspiration from W3Schools (https://www.geeksforgeeks.org/javascript/how-to-design-a-custom-alert-box-using-javascript/) -->
+    <!-- custom alerts - taken from geeks for geeks (https://www.geeksforgeeks.org/javascript/how-to-design-a-custom-alert-box-using-javascript/) -->
     <div id="customAlertBox" class="custom-alert">
       <div class="custom-alert-content">
-        <span class="close">&times;</span>
+        <!-- creates text of multiplication sign/x for close button without needing to create image, applied class attribute allows to add closing functionality (https://www.toptal.com/designers/htmlarrows/math/multiplication-sign/) -->
+        <span id="close">&times;</span>
         <p id="alertMessage"></p>
       </div>
     </div>

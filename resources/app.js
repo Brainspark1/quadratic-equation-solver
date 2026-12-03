@@ -15,7 +15,7 @@ For example, in x^3 + 3x^2 - x + 7, the highest exponent is 3 of the first term.
 x^3 + 3x^2 + x^4 + 7, where the highest power is 4 of the x^4 term, but notice how it is not at the start of the polynomial. This is called not standard form notation, but we are getting there!
   `,
   `
-You might have heard them as "forms," and these are the same thing.
+You might have heard them as "forms" - these are the same thing.
 `,
   `
 This is known as function notation, relating the input variable, this case x, to a certain output variable, in this case f(x). Note that for x to be related to f(x), verbally said as a function of x, for every input of x, there can only be exactly one output value/value of f(x).
@@ -57,7 +57,7 @@ The size of the numerical value held by a variable.
 
 const alertBox = document.getElementById("customAlertBox");
 const alertMessageContainer = document.getElementById("alertMessage");
-const closeButton = document.querySelector(".close");
+const closeButton = document.getElementById("close");
 
 if (alertBox && closeButton) {
   closeButton.addEventListener("click", function () {
@@ -280,7 +280,7 @@ function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// taken from Medium article
+// inspiration taken from Medium article, function to find the greatest common factor of two numbers to ensure that the a and b values might not be easily factorable to create harder problems when called
 function gcf(a, b) {
   let gcf = 1;
 

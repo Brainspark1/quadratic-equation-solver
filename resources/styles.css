@@ -1,6 +1,6 @@
 * {
   text-align: center;
-  font-family: "Lora";
+  font-family: "Lora"; /* font imported using the Google Font API */
 }
 
 body {
@@ -77,7 +77,7 @@ nav {
   margin-left: 30px;
 }
 
-/* custom alert CSS / popup */
+/* custom alert CSS / popup - taken from geeks for geeks, modified by me to suit color scheme and sizing/position */
 
 .custom-alert {
   /* hidden initially */
@@ -102,11 +102,11 @@ nav {
   margin: 15% auto;
   padding: 25px 35px;
   width: 550px;
-  position: relative;
+  position: relative; /* allows for alert message content to be positioned easily inside of the alert box without disrupting the framing of the other components inside - in other words, for positioning the close button to exist wherever the pop-up top right corner is, no matter the size of the box */
 }
 
-/* Style the close (×) button */
-.close {
+/* styling the close (×) button */
+#close {
   color: #1f6f78;
   position: absolute;
   top: 10px;
@@ -117,7 +117,7 @@ nav {
 }
 
 /* changing color of close button on hover to let users know they are hovering over */
-.close:hover {
+#close:hover {
   color: #118a7e;
 }
 
