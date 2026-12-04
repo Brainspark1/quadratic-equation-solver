@@ -21,11 +21,12 @@
         <a class="nav-link" href="resources.html">Resources</a>
       </nav>
     </header>
-    <h2 class="medium-size">Finding Solutions Practice Problems</h2>
+    <h2 class="medium-size">Practice Problems</h2>
     <p class="medium-small-size">
       Get a random quiz of questions with the conditions that
       <span class="fourth-color">YOU</span> need.
     </p>
+    <h2 class="medium-small-size">Finding Solutions</h2>
     <p>
       Make sure to round decimal answers to 4 decimal places, or write them as a
       fraction.
@@ -43,9 +44,6 @@
           class="very-small-size"
           name="num-questions"
           type="number"
-          min="1"
-          max="25"
-          value="5"
         />
       </div>
       <br />
@@ -105,6 +103,87 @@
       </div>
 
       <div id="results-area"></div>
+    </section>
+
+    <h2 class="medium-small-size">Finding Vertex</h2>
+    <p>
+      Make sure to round decimal answers to 4 decimal places, or write them as a
+      fraction.
+    </p>
+    <br />
+
+    <section id="practice-input-section-vertex">
+      <div class="practice-element">
+        <label class="very-small-size" for="num-questions"
+          >Number of questions:</label
+        >
+
+        <input
+          id="num-questions-vertex"
+          class="very-small-size"
+          name="num-questions"
+          type="number"
+        />
+      </div>
+      <br />
+
+      <div class="practice-element">
+        <label class="very-small-size" for="difficulty"
+          >Difficulty level:</label
+        >
+
+        <select
+          id="difficulty-vertex"
+          class="very-small-size"
+          name="difficulty"
+        >
+          <option value="choose">-- Choose one --</option>
+          <option value="given">Given</option>
+          <option value="find">Find</option>
+        </select>
+      </div>
+      <br />
+
+      <div class="practice-element">
+        <label class="very-small-size" for="timed">Timed?</label>
+
+        <input
+          id="timed-vertex"
+          style="width: 20px; height: 20px"
+          type="checkbox"
+          name="timed"
+        />
+      </div>
+      <br />
+
+      <button class="small-size" id="start-button-vertex" onclick="startQuiz()">
+        Start
+      </button>
+    </section>
+
+    <section id="quiz-container-vertex" hidden>
+      <div id="timer-display-vertex" class="medium-small-size"></div>
+      <p id="progress-display-vertex" class="very-small-size"></p>
+
+      <div id="current-question-area-vertex" class="practice-element"></div>
+
+      <br />
+      <!-- buttons to go to next/previous/submit quizzes -->
+      <div id="nav-buttons-vertex">
+        <button id="previous-button-vertex" class="small-size">Previous</button>
+        <button id="next-button-vertex" class="small-size">Next</button>
+        <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
+        <button
+          id="submit-button-vertex"
+          class="small-size"
+          onclick="gradeVertexQuiz(false)" // need to add
+          hidden
+        >
+          Submit
+        </button>
+      </div>
+
+      <div id="results-area-vertex"></div>
     </section>
 
     <script src="../resources/app.js"></script>

@@ -107,18 +107,12 @@ nav {
 
 /* styling the close (×) button */
 #close {
-  color: #1f6f78;
   position: absolute;
   top: 10px;
-  right: 20px;
+  right: 10px;
   font-size: 32px;
   font-weight: bold;
   cursor: pointer;
-}
-
-/* changing color of close button on hover to let users know they are hovering over */
-#close:hover {
-  color: #118a7e;
 }
 
 .explanation {
@@ -138,7 +132,8 @@ nav {
   height: 675px;
   border-radius: 20px;
   display: block;
-  margin: 0 auto;
+  margin: 0 auto; /* centering the element */
+  margin-bottom: 30px;
   border-radius: 20px;
   overflow: hidden; /* clipping off any extra parts of the div to allow its corners to be rounded */
 }
@@ -162,6 +157,7 @@ p {
 }
 
 #practice-input-section,
+#practice-input-section-vertex,
 #quiz-container {
   border: 6px solid #1f6f78; /* width, style, color */
   padding: 8px 23px;

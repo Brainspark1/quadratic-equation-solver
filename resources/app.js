@@ -60,6 +60,7 @@ const alertMessageContainer = document.getElementById("alertMessage");
 const closeButton = document.getElementById("close");
 
 if (alertBox && closeButton) {
+  // cannot use onclick as needs to be integrated into the if statement to ensure that close button exists and prevent any errors that were appearing before
   closeButton.addEventListener("click", function () {
     // hiding the explanation textbox when the close button is clicked
     alertBox.style.display = "none";
@@ -68,6 +69,7 @@ if (alertBox && closeButton) {
   });
 
   for (let i = 0; i < explanationElements.length; i++) {
+    // cannot use onclick as needs to exist inside for loop to be added to every element efficiently, not individually which will take a longer time/is more inefficient
     explanationElements[i].addEventListener("click", function () {
       alertMessageContainer.innerText = explanationArray[i];
       // allowing the new text to sit with the other elements / not be hidden
@@ -99,6 +101,7 @@ if (calcElement) {
 }
 
 if (selectElement) {
+  // cannot use onclick as needs to exist inside if statement to ensure that the select element to handle changing on can actually be handled
   selectElement.addEventListener("change", (event) => {
     if (event.target.value === "standard") {
       // showing the standard form div if selected value is standard form
@@ -135,24 +138,27 @@ if (solveButton && calculator) {
   solveButton.addEventListener("click", () => {
     let latexString = "";
 
-    otherResultsHeader.hidden = false;
-
     if (selectElement.value === "standard") {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
       let a = parseFloat(document.getElementById("input-a").value);
       if (isNaN(a) || a === 0) {
-        a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
+        alert("Please enter a valid number, and not 0.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let b = parseFloat(document.getElementById("input-b").value);
       if (isNaN(b)) {
-        b = 0; // defaulting to 0/no b term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let c = parseFloat(document.getElementById("input-c").value);
       if (isNaN(c)) {
-        c = 0; // defaulting to 0/no c term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
+
+      otherResultsHeader.hidden = false;
 
       latexString = `y = ${a}x^2 + (${b})x + (${c})`;
       let discriminant = Math.pow(b, 2) - 4 * a * c;
@@ -188,17 +194,20 @@ if (solveButton && calculator) {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
       let a = parseFloat(document.getElementById("vertex-a").value);
       if (isNaN(a) || a === 0) {
-        a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
+        alert("Please enter a valid number, and not 0.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let h = parseFloat(document.getElementById("vertex-h").value);
       if (isNaN(h)) {
-        h = 0; // defaulting to 0/no h term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let k = parseFloat(document.getElementById("vertex-k").value);
       if (isNaN(k)) {
-        k = 0; // defaulting to 0/no k term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       latexString = `y = ${a}(x - (${h}))^2 + (${k})`;
@@ -233,17 +242,20 @@ if (solveButton && calculator) {
       // parsing the decimal values from the inputs as floats - defaulting each value if they are nan/not a number
       let a = parseFloat(document.getElementById("factored-a").value);
       if (isNaN(a) || a === 0) {
-        a = 1; // defaulting to 1, as cannot to 0 since then there would be no x^2 term and it wouldn't a quadratic
+        alert("Please enter a valid number, and not 0.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let p = parseFloat(document.getElementById("factored-p").value);
       if (isNaN(p)) {
-        p = 0; // defaulting to 0/no h term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       let q = parseFloat(document.getElementById("factored-q").value);
       if (isNaN(q)) {
-        q = 0; // defaulting to 0/no k term
+        alert("Please enter a valid number.");
+        return; // preventing the rest of the program from running when this error is thrown to force users to fix it before continuing
       }
 
       latexString = `y = ${a}(x - (${p}))(x - (${q}))`;
@@ -273,7 +285,7 @@ if (solveButton && calculator) {
   });
 }
 
-// practice quiz logic
+// finding solutions practice quiz logic
 
 // function to generate random integer using random number generator formatting from AP Computer Science A - no integer type-casting, so Math.floor() to round down like a truncated integer
 function getRandomInt(min, max) {
@@ -691,3 +703,133 @@ function startQuizTimer(durationInSeconds) {
 
   tick(); // start ticking immediately
 }
+
+// finding vertex practice version
+
+function createVertexProblem(difficulty) {
+  let a;
+  let h;
+  let k;
+  let b;
+  let c;
+
+  let aTerm;
+  let bTerm;
+  let cTerm;
+  let middleTerm;
+  let endTerm;
+  let equation;
+
+  if (difficulty === "given") {
+    a = getRandomInt(-9, 9);
+
+    while (a === 0) {
+      a = getRandomInt(-9, 9);
+    }
+
+    h = getRandomInt(-25, 25);
+    k = getRandomInt(-25, 25);
+
+    if (a === 1) {
+      aTerm = "x² ";
+    } else {
+      aTerm = `${a}x² `;
+    }
+
+    if (h > 0) {
+      middleTerm = `(x + ${h})²`;
+    } else if (h < 0) {
+      middleTerm = `(x - ${Math.abs(h)})²`;
+    } else {
+      middleTerm = `x²`;
+    }
+
+    if (k > 0) {
+      endTerm = ` + ${k}`;
+    } else if (k < 0) {
+      endTerm = ` - ${Math.abs(k)}`;
+    } else {
+      endTerm = "";
+    }
+
+    equation = `f(x) = ${aTerm}${middleTerm}${endTerm}`;
+  } else if (difficulty === "find") {
+    // equation (p*x - num1)(x - num2) for one fractional root
+    let p = getRandomInt(2, 4);
+    let num1 = getRandomInt(-9, 9);
+
+    while (num1 === 0 || gcf(p, num1) !== 1) {
+      // need to be coprime and cannot be 0 as then no fractional root
+      num1 = getRandomInt(-9, 9);
+    }
+
+    let num2 = getRandomInt(-9, 9);
+
+    // a term after expanding = p * 1 = p
+    a = p;
+    // b term after expanding = - (num2 * p + num1)
+    b = -1 * (num2 * p + num1);
+    // c term after expanding = num1 * num2
+    c = num1 * num2;
+
+    if (a === 1) {
+      aTerm = "x² ";
+    } else {
+      aTerm = `${a}x² `;
+    }
+
+    if (b === 1) {
+      bTerm = "+ x ";
+    } else if (b === -1) {
+      bTerm = "- x ";
+    } else if (b > 0) {
+      bTerm = `+ ${b}x `;
+    } else if (b < 0) {
+      bTerm = `- ${Math.abs(b)}x `;
+    }
+
+    if (c > 0) {
+      cTerm = `+ ${c}`;
+    } else if (c < 0) {
+      cTerm = `- ${Math.abs(c)}`;
+    }
+
+    equation = `f(x) = ${aTerm}${bTerm}${cTerm}`;
+
+    h = (-1 * b) / (2 * a);
+    k = c - (b * b) / (4 * a);
+  }
+
+  return {
+    equation,
+    hValue: h,
+    kValue: k,
+  };
+}
+
+// global state variables to keep track of everything happening with the user
+let currentQuestionsVertex = []; // stores the current questions appearing for the user in their generated quiz
+let userResponsesVertex = []; // stores what the user types for each question as their corresponding answer
+let currentIndexVertex = 0; // stores what question number the user is on - allows to get content for this question, and each of the questions surrounding it
+
+const startButtonVertex = document.getElementById("start-button-vertex");
+const numQuestionsFieldVertex = document.getElementById("num-questions-vertex");
+const difficultyChoiceVertex = document.getElementById("difficulty-vertex");
+const timedCheckVertex = document.getElementById("timed");
+
+const practiceInputSectionVertex = document.getElementById(
+  "practice-input-section-vertex",
+);
+const quizContainerVertex = document.getElementById("quiz-container-vertex");
+const navButtonsVertex = document.getElementById("nav-buttons-vertex");
+const resultsAreaVertex = document.getElementById("results-area");
+
+const progressDisplayVertex = document.getElementById("progress-display");
+const currentQuestionAreaVertex = document.getElementById(
+  "current-question-area",
+);
+
+const previousButtonVertex = document.getElementById("previous-button");
+const nextButtonVertex = document.getElementById("next-button");
+const submitButtonVertex = document.getElementById("submit-button");
+const timerDisplayVertex = document.getElementById("timer-display");
