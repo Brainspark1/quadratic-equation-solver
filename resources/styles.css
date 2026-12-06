@@ -8,6 +8,10 @@ body {
   margin-right: 200px;
 }
 
+#practice-body {
+  padding-bottom: 30px;
+}
+
 img {
   border-radius: 20px;
 }

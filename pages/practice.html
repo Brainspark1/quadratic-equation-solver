@@ -12,7 +12,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="first-color">
+  <body class="first-color" id="practice-body">
     <header>
       <nav>
         <a class="nav-link" href="explanation.html">Explanation</a>
@@ -156,7 +156,11 @@
       </div>
       <br />
 
-      <button class="small-size" id="start-button-vertex" onclick="startQuiz()">
+      <button
+        class="small-size"
+        id="start-button-vertex"
+        onclick="startVertexQuiz()"
+      >
         Start
       </button>
     </section>
@@ -176,7 +180,7 @@
         <button
           id="submit-button-vertex"
           class="small-size"
-          onclick="gradeVertexQuiz(false)" // need to add
+          onclick="gradeVertexQuiz(false)"
           hidden
         >
           Submit

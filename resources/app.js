@@ -360,7 +360,7 @@ function createProblem(difficulty) {
       num1 = getRandomInt(-12, 12);
     }
 
-    while (num2 === 0 || gcf(p, num2) !== 1) {
+    while (num2 === 0 || gcf(q, num2) !== 1) {
       // need to be coprime and cannot be 0 as then no fractional root
       num2 = getRandomInt(-12, 12);
     }
@@ -459,6 +459,11 @@ function startQuiz() {
   if (difficultyLevel === "choose") {
     alert("Please select a difficulty level first!");
     return; // stopping startQuiz() from running
+  }
+
+  if (isNaN(numQuestions) || numQuestions < 1) {
+    alert("Please enter a question number at least 1.");
+    return;
   }
 
   // resetting global state of quiz when new quiz has started
@@ -731,15 +736,18 @@ function createVertexProblem(difficulty) {
     k = getRandomInt(-25, 25);
 
     if (a === 1) {
-      aTerm = "x² ";
+      aTerm = "";
+    } else if (a === -1) {
+      aTerm = "-";
     } else {
-      aTerm = `${a}x² `;
+      aTerm = `${a}`;
     }
 
+    // vertex form formula
     if (h > 0) {
-      middleTerm = `(x + ${h})²`;
+      middleTerm = `(x - ${h})²`;
     } else if (h < 0) {
-      middleTerm = `(x - ${Math.abs(h)})²`;
+      middleTerm = `(x + ${Math.abs(h)})²`;
     } else {
       middleTerm = `x²`;
     }
@@ -796,6 +804,7 @@ function createVertexProblem(difficulty) {
 
     equation = `f(x) = ${aTerm}${bTerm}${cTerm}`;
 
+    // standard form vertex formulas
     h = (-1 * b) / (2 * a);
     k = c - (b * b) / (4 * a);
   }
@@ -815,21 +824,268 @@ let currentIndexVertex = 0; // stores what question number the user is on - allo
 const startButtonVertex = document.getElementById("start-button-vertex");
 const numQuestionsFieldVertex = document.getElementById("num-questions-vertex");
 const difficultyChoiceVertex = document.getElementById("difficulty-vertex");
-const timedCheckVertex = document.getElementById("timed");
+const timedCheckVertex = document.getElementById("timed-vertex");
 
 const practiceInputSectionVertex = document.getElementById(
   "practice-input-section-vertex",
 );
 const quizContainerVertex = document.getElementById("quiz-container-vertex");
 const navButtonsVertex = document.getElementById("nav-buttons-vertex");
-const resultsAreaVertex = document.getElementById("results-area");
+const resultsAreaVertex = document.getElementById("results-area-vertex");
 
-const progressDisplayVertex = document.getElementById("progress-display");
+const progressDisplayVertex = document.getElementById(
+  "progress-display-vertex",
+);
 const currentQuestionAreaVertex = document.getElementById(
-  "current-question-area",
+  "current-question-area-vertex",
 );
 
-const previousButtonVertex = document.getElementById("previous-button");
-const nextButtonVertex = document.getElementById("next-button");
-const submitButtonVertex = document.getElementById("submit-button");
-const timerDisplayVertex = document.getElementById("timer-display");
+const previousButtonVertex = document.getElementById("previous-button-vertex");
+const nextButtonVertex = document.getElementById("next-button-vertex");
+const submitButtonVertex = document.getElementById("submit-button-vertex");
+const timerDisplayVertex = document.getElementById("timer-display-vertex");
+
+// function called with on click in start button
+function startVertexQuiz() {
+  // getting necessary values to use from input fields declared above
+  const numQuestions = parseInt(numQuestionsFieldVertex.value);
+  const difficultyLevel = difficultyChoiceVertex.value;
+  const isTimed = timedCheckVertex.checked;
+
+  if (difficultyLevel === "choose") {
+    alert("Please select a difficulty level first!");
+    return; // stopping startQuiz() from running
+  }
+
+  if (isNaN(numQuestions) || numQuestions < 1) {
+    alert("Please enter a question number at least 1.");
+    return;
+  }
+
+  // resetting global state of quiz when new quiz has started
+  currentQuestionsVertex = [];
+  userResponsesVertex = [];
+  currentIndexVertex = 0;
+  scoreVertex = 0;
+  resultsHTMLVertex = "";
+
+  // for loop to line up questions and answer dictionaries together to correspond to each other
+  for (let i = 0; i < numQuestions; i++) {
+    currentQuestionsVertex[i] = createVertexProblem(difficultyLevel);
+    userResponsesVertex[i] = { hValue: "", kValue: "" }; // empty slots for users answers for each question
+  }
+
+  // changing GUI for users to interact with and see quis
+  practiceInputSectionVertex.hidden = true; // getting rid of the section where users can enter questions once quiz has started
+  quizContainerVertex.hidden = false;
+  resultsAreaVertex.innerHTML = ""; // results area initially is blank to be filled with html formatted content later
+
+  if (isTimed) {
+    timerDisplayVertex.hidden = false;
+    startVertexQuizTimer(20 * numQuestions); // giving 20 seconds per question when timed
+  }
+
+  showVertexQuestion();
+}
+
+// function to show the question and if there are corresponding already inputted answers for the user
+function showVertexQuestion() {
+  const problem = currentQuestionsVertex[currentIndexVertex];
+  const savedAnswer = userResponsesVertex[currentIndexVertex];
+
+  progressDisplayVertex.textContent = `Question ${currentIndexVertex + 1} of ${currentQuestionsVertex.length}`;
+  // setting the text with html to allow for formatting and input fields - if there is a saved answer for each root/input field, show it as the default value once the current question area loads
+  currentQuestionAreaVertex.innerHTML = `
+    <p class="very-small-size">Find the vertex of: <strong>${problem.equation}</strong></p>
+    <label class="very-small-size">h (x-coordinate) = </label>
+    <input id="current-hValue" class="very-small-size" style="width: 60px;" value="${savedAnswer.hValue}" />
+    <label class="very-small-size">k (y-coordinate) = </label>
+    <input id="current-kValue" class="very-small-size" style="width: 60px;" value="${savedAnswer.kValue}" />
+  `;
+
+  // hiding previous button on first question as doesn't make sense to have negative questions
+  if (currentIndexVertex === 0) {
+    previousButtonVertex.hidden = true;
+  } else {
+    previousButtonVertex.hidden = false;
+  }
+
+  // showing the submit button instead of the next button on the last question
+  if (
+    currentIndexVertex ===
+    currentQuestionsVertex.length - 1
+  ) // indices of questions indexed by 1
+  {
+    nextButtonVertex.hidden = true;
+    submitButtonVertex.hidden = false;
+  } else {
+    nextButtonVertex.hidden = false;
+    submitButtonVertex.hidden = true;
+  }
+}
+
+// function to save the current inputted answers before going to new question
+function saveCurrentVertexAnswer() {
+  // fields from the innerHTML of currentQuestionArea
+  const hInput = document.getElementById("current-hValue");
+  const kInput = document.getElementById("current-kValue");
+
+  // if both roots have been inputted, save them like before in dictionary
+  if (hInput && kInput) {
+    userResponsesVertex[currentIndexVertex] = {
+      hValue: hInput.value,
+      kValue: kInput.value,
+    };
+  }
+}
+
+// previous button navigation functions - cannot use onclick as uses methods defined in javascript file
+previousButtonVertex.addEventListener("click", () => {
+  saveCurrentVertexAnswer(); // save the current answer to the current question before moving
+
+  // if there are still questions to go back to,
+  if (currentIndexVertex > 0) {
+    // go to the previous question/index
+    currentIndexVertex--;
+    showVertexQuestion(); // show corresponding question
+  }
+});
+
+// next button navigation functions - cannot use onclick as uses methods defined in javascript file
+nextButtonVertex.addEventListener("click", () => {
+  saveCurrentVertexAnswer(); // save the current answer to the current question before moving
+
+  // if there are still questions to forward to,
+  if (currentIndexVertex < currentQuestionsVertex.length - 1) {
+    // go to the next question/index
+    currentIndexVertex++;
+    showVertexQuestion(); // show corresponding question
+  }
+});
+
+let scoreVertex = 0;
+let resultsHTMLVertex = "";
+
+// add function to grade answers when submit button is pressed
+function gradeVertexQuiz(outOfTime) {
+  saveCurrentVertexAnswer(); // saving current answer immediately so that can update unanswered questions alert message when current question is answered
+
+  if (!outOfTime) {
+    let unansweredCount = 0;
+    let unansweredQuestions = "";
+
+    for (let i = 0; i < currentQuestionsVertex.length; i++) {
+      if (
+        userResponsesVertex[i].hValue === "" ||
+        userResponsesVertex[i].kValue === ""
+      ) {
+        unansweredCount++;
+
+        if (unansweredCount > 1) {
+          unansweredQuestions += ", " + (i + 1);
+        } else {
+          unansweredQuestions += i + 1;
+        }
+      }
+    }
+
+    if (unansweredCount > 0) {
+      alert(
+        `Try to answer all the questions! Missing question(s) at ${unansweredQuestions}`,
+      );
+
+      return; // preventing rest of grading logic form happening until all questions are answered
+    }
+  }
+
+  currentQuestionAreaVertex.hidden = true;
+  progressDisplayVertex.hidden = true;
+  navButtonsVertex.hidden = true;
+  timerDisplayVertex.hidden = true;
+
+  clearTimeout(timerIdVertex);
+
+  // for each loop functionality taken from w3schools - runs through every problem and its corresponding index in the currentQuestions list to call the function to check each of their answers for each problem being iterated over using the loop
+  currentQuestionsVertex.forEach((problem, i) => checkVertexAnswer(problem, i));
+
+  // location.reload() method reloads the current HTML webpage, as taken from stackoverflow
+  resultsAreaVertex.innerHTML = `<h3 class="medium-small-size">You got ${scoreVertex} out of ${currentQuestionsVertex.length}!</h3>
+    ${resultsHTMLVertex}
+    <br />
+
+    <button onclick="location.reload()" class="small-size">New Quiz</button>
+  `;
+}
+
+function checkVertexAnswer(problem, index) {
+  saveCurrentVertexAnswer();
+
+  const gottenHValue =
+    Math.round(
+      parseFractionalInput(userResponsesVertex[index].hValue) * 10000,
+    ) / 10000;
+  const gottenKValue =
+    Math.round(
+      parseFractionalInput(userResponsesVertex[index].kValue) * 10000,
+    ) / 10000;
+
+  const correctHValue = Math.round(problem.hValue * 10000) / 10000;
+
+  const correctKValue = Math.round(problem.kValue * 10000) / 10000;
+
+  let isCorrect = false;
+  let color = "red";
+  let message = `Incorrect! Yours: (${userResponsesVertex[index].hValue}, ${userResponsesVertex[index].kValue}) | Correct: (${correctHValue}, ${correctKValue})`;
+
+  if (gottenHValue === correctHValue && gottenKValue === correctKValue) {
+    isCorrect = true;
+  }
+
+  if (isCorrect) {
+    scoreVertex++;
+    color = "green";
+    message = "Correct!";
+  }
+
+  resultsHTMLVertex += `
+    <p class="very-small-size" style="color: ${color};">
+      ${index + 1}. ${problem.equation} | ${message}
+    </p>
+  `;
+}
+
+let timerIdVertex; // stores unique identification for the started timer in the start timer method to allow for using the clearTimeout method to end the corresponding timer with this identification
+
+// custom timer function that runs until remaining time is 0, then stops
+function startVertexQuizTimer(durationInSeconds) {
+  let timeRemaining = durationInSeconds;
+  let firstDigitSeconds;
+
+  function tick() {
+    const minutes = Math.floor(timeRemaining / 60); // number of minutes remaining is integer division of seconds remaining by 60
+    const seconds = timeRemaining % 60; // remainder is leftover seconds that cannot be converted to minutes
+
+    if (seconds < 10) {
+      firstDigitSeconds = "0";
+    } else {
+      firstDigitSeconds = "";
+    }
+
+    timerDisplayVertex.textContent = `${minutes}:${firstDigitSeconds}${seconds}`;
+
+    if (timeRemaining <= 30) {
+      timerDisplayVertex.style.color = "red";
+    }
+
+    if (timeRemaining <= 0) {
+      gradeVertexQuiz(true); // automatically submit/grade when time runs out - passing in true to prevent prompting answering unanswered questions logic since the user didn't have time to do it
+
+      return;
+    }
+
+    timeRemaining--;
+    timerIdVertex = setTimeout(tick, 1000); // using setTimeout method to run tick method for 1000 ms/1 sec until the next decrease to the time remaining
+  }
+
+  tick(); // start ticking immediately
+}
