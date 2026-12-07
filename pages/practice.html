@@ -1,10 +1,20 @@
 <!doctype html>
+<!-- what is not shown on the page -->
 <html lang="en">
   <head>
+    <!-- sets character encoding to ensure all text shows up properly -->
     <meta charset="UTF-8" />
+
+    <!-- allows page to be viewed on different devices initially zoomed at a normal amount -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- title of the page -->
     <title>Practice - Save My Quadratics Test</title>
+
+    <!-- linking my CSS file containing the code to style different html elements on this page -->
     <link rel="stylesheet" href="../resources/styles.css" />
+
+    <!-- API code taken from Google Fonts to load in custom Google Font for the CSS to make it look better -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,184 +22,212 @@
       rel="stylesheet"
     />
   </head>
-  <body class="first-color" id="practice-body">
+
+  <!-- what is shown on the page -->
+  <body class="light-green" id="practice-body">
+    <!-- semantic HTML to create what will appear on the top of every page (the header/navigation bar) -->
     <header>
       <nav>
+        <!-- links to navigate to other html pages on the website -->
         <a class="nav-link" href="explanation.html">Explanation</a>
         <a class="nav-link" href="computation.html">Computation</a>
+        <!-- this particular link receives the CSS class that styles it to be selected as well, as the user is currently on the page that is pointed to by this particular link -->
         <a class="clicked-nav" href="practice.html">Practice</a>
         <a class="nav-link" href="resources.html">Resources</a>
       </nav>
     </header>
-    <h2 class="medium-size">Practice Problems</h2>
-    <p class="medium-small-size">
-      Get a random quiz of questions with the conditions that
-      <span class="fourth-color">YOU</span> need.
-    </p>
-    <h2 class="medium-small-size">Finding Solutions</h2>
-    <p>
-      Make sure to round decimal answers to 4 decimal places, or write them as a
-      fraction.
-    </p>
-    <br />
 
-    <section id="practice-input-section">
-      <div class="practice-element">
-        <label class="very-small-size" for="num-questions"
-          >Number of questions:</label
-        >
-
-        <input
-          id="num-questions"
-          class="very-small-size"
-          name="num-questions"
-          type="number"
-        />
-      </div>
+    <!-- semantic HTML to create main body section of this page -->
+    <main>
+      <h2 class="medium-size">Practice Problems</h2>
+      <p class="medium-small-size">
+        Get a random quiz of questions with the conditions that
+        <span class="dark-green">YOU</span> need.
+      </p>
+      <h2 class="medium-small-size">Finding Solutions</h2>
+      <p>
+        Make sure to round decimal answers to 4 decimal places, or write them as a
+        fraction.
+      </p>
       <br />
 
-      <div class="practice-element">
-        <label class="very-small-size" for="difficulty"
-          >Difficulty level:</label
-        >
+      <!-- semantic HTML used for styling and grouping all the elements needed for inputting information to generate a practice quiz together -->
+      <section id="practice-input-section">
+        <!-- div used to group label and input together to set them on the same line, as was not working due to other elements restricting layouts -->
+        <div>
+          <!-- label pointing to input -->
+          <label class="very-small-size" for="num-questions"
+            >Number of questions:</label
+          >
+          <!-- input to obtain what user wants for their practice quiz to be handled by the javascript portion of the program accordingly -->
+          <input
+            id="num-questions"
+            class="very-small-size"
+            name="num-questions"
+            type="number"
+          />
+        </div>
+        <br />
 
-        <select id="difficulty" class="very-small-size" name="difficulty">
-          <option value="choose">-- Choose one --</option>
-          <option value="mild">Mild</option>
-          <option value="medium">Medium</option>
-          <option value="spicy">Spicy</option>
-          <option value="hardcore">Hardcore</option>
-        </select>
-      </div>
-      <br />
+        <!-- div used to group label and input together to set them on the same line, as was not working due to other elements restricting layouts -->
+        <div>
+          <!-- label pointing to input -->
+          <label class="very-small-size" for="difficulty"
+            >Difficulty level:</label
+          >
 
-      <div class="practice-element">
-        <label class="very-small-size" for="timed">Timed?</label>
+          <!-- dropdown menu input to obtain what user wants for their practice quiz to be handled by the javascript portion of the program accordingly -->
+          <select id="difficulty" class="very-small-size" name="difficulty">
+            <option value="choose">-- Choose one --</option>
+            <option value="mild">Mild</option>
+            <option value="medium">Medium</option>
+            <option value="spicy">Spicy</option>
+            <option value="hardcore">Hardcore</option>
+          </select>
+        </div>
+        <br />
 
-        <input
-          id="timed"
-          style="width: 20px; height: 20px"
-          type="checkbox"
-          name="timed"
-        />
-      </div>
-      <br />
+        <!-- div used to group label and input together to set them on the same line, as was not working due to other elements restricting layouts -->
+        <div>
+          <!-- label pointing to input -->
+          <label class="very-small-size" for="timed">Timed?</label>
 
-      <button class="small-size" id="start-button" onclick="startQuiz()">
-        Start
-      </button>
-    </section>
+          <!-- checkbox input to obtain what user wants for their practice quiz to be handled by the javascript portion of the program accordingly -->
+          <input
+            id="timed"
+            type="checkbox"
+            name="timed"
+          />
+        </div>
+        <br />
 
-    <section id="quiz-container" hidden>
-      <div id="timer-display" class="medium-small-size"></div>
-      <p id="progress-display" class="very-small-size"></p>
-
-      <div id="current-question-area" class="practice-element"></div>
-
-      <br />
-      <!-- buttons to go to next/previous/submit quizzes -->
-      <div id="nav-buttons">
-        <button id="previous-button" class="small-size">Previous</button>
-        <button id="next-button" class="small-size">Next</button>
-        <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
-        <button
-          id="submit-button"
-          class="small-size"
-          onclick="gradeQuiz(false)"
-          hidden
-        >
-          Submit
+        <!-- button used to allow users to start a practice quiz as called and managed in the javascript portion of the website -->
+        <button class="small-size" id="start-button" onclick="startQuiz()">
+          Start
         </button>
-      </div>
+      </section>
 
-      <div id="results-area"></div>
-    </section>
+      <!-- semantic HTML used to group all the elements needed to display the actual generated quiz to users together - starts of as hidden, as requires users to actually submit their wants for the quiz before being able to appear and meeting them -->
+      <section id="quiz-container" hidden>
+        <!-- div to hold the time remaining if selected by the user -->
+        <div id="timer-display" class="medium-small-size"></div>
+        <!-- div to hold the question number the user is currently on in the carousel of questions -->
+        <p id="progress-display" class="very-small-size"></p>
 
-    <h2 class="medium-small-size">Finding Vertex</h2>
-    <p>
-      Make sure to round decimal answers to 4 decimal places, or write them as a
-      fraction.
-    </p>
-    <br />
+        <!-- div to hold the current question for the user to solve in the carousel of questions -->
+        <div id="current-question-area" "></div>
 
-    <section id="practice-input-section-vertex">
-      <div class="practice-element">
-        <label class="very-small-size" for="num-questions"
-          >Number of questions:</label
-        >
+        <br />
 
-        <input
-          id="num-questions-vertex"
-          class="very-small-size"
-          name="num-questions"
-          type="number"
-        />
-      </div>
+        <!-- buttons to go to next/previous/submit quiz -->
+        <div id="nav-buttons">
+          <!-- button to go to previous question in carousel of questions -->
+          <button id="previous-button" class="small-size">Previous</button>
+          <!-- button to go to next question in carousel of questions -->
+          <button id="next-button" class="small-size">Next</button>
+          <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
+          <button
+            id="submit-button"
+            class="small-size"
+            onclick="gradeQuiz(false)"
+            hidden
+          >
+            Submit
+          </button>
+        </div>
+
+        <!-- div to hold the results of the practice quiz taken by the user, including their score and which questions they got right, and if wrong what the correct answers were -->
+        <div id="results-area"></div>
+      </section>
+
+      <!-- ------ repeating the exact same logic for the vertex practice quiz instead of the solutions practice quiz, with each element having a different individual id selector to be handled independently in the javascript to add functionality to the quiz-->
+
+      <h2 class="medium-small-size">Finding Vertex</h2>
+      <p>
+        Make sure to round decimal answers to 4 decimal places, or write them as a
+        fraction.
+      </p>
       <br />
 
-      <div class="practice-element">
-        <label class="very-small-size" for="difficulty"
-          >Difficulty level:</label
-        >
+      <section id="practice-input-section-vertex">
+        <div>
+          <label class="very-small-size" for="num-questions"
+            >Number of questions:</label
+          >
 
-        <select
-          id="difficulty-vertex"
-          class="very-small-size"
-          name="difficulty"
-        >
-          <option value="choose">-- Choose one --</option>
-          <option value="given">Given</option>
-          <option value="find">Find</option>
-        </select>
-      </div>
-      <br />
+          <input
+            id="num-questions-vertex"
+            class="very-small-size"
+            name="num-questions"
+            type="number"
+          />
+        </div>
+        <br />
 
-      <div class="practice-element">
-        <label class="very-small-size" for="timed">Timed?</label>
+        <div>
+          <label class="very-small-size" for="difficulty"
+            >Difficulty level:</label
+          >
 
-        <input
-          id="timed-vertex"
-          style="width: 20px; height: 20px"
-          type="checkbox"
-          name="timed"
-        />
-      </div>
-      <br />
+          <select
+            id="difficulty-vertex"
+            class="very-small-size"
+            name="difficulty"
+          >
+            <option value="choose">-- Choose one --</option>
+            <option value="given">Given</option>
+            <option value="find">Find</option>
+          </select>
+        </div>
+        <br />
 
-      <button
-        class="small-size"
-        id="start-button-vertex"
-        onclick="startVertexQuiz()"
-      >
-        Start
-      </button>
-    </section>
+        <div>
+          <label class="very-small-size" for="timed">Timed?</label>
 
-    <section id="quiz-container-vertex" hidden>
-      <div id="timer-display-vertex" class="medium-small-size"></div>
-      <p id="progress-display-vertex" class="very-small-size"></p>
+          <input
+            id="timed-vertex"
+            type="checkbox"
+            name="timed"
+          />
+        </div>
+        <br />
 
-      <div id="current-question-area-vertex" class="practice-element"></div>
-
-      <br />
-      <!-- buttons to go to next/previous/submit quizzes -->
-      <div id="nav-buttons-vertex">
-        <button id="previous-button-vertex" class="small-size">Previous</button>
-        <button id="next-button-vertex" class="small-size">Next</button>
-        <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
         <button
-          id="submit-button-vertex"
           class="small-size"
-          onclick="gradeVertexQuiz(false)"
-          hidden
+          id="start-button-vertex"
+          onclick="startVertexQuiz()"
         >
-          Submit
+          Start
         </button>
-      </div>
+      </section>
 
-      <div id="results-area-vertex"></div>
-    </section>
+      <section id="quiz-container-vertex" hidden>
+        <div id="timer-display-vertex" class="medium-small-size"></div>
+        <p id="progress-display-vertex" class="very-small-size"></p>
 
+        <div id="current-question-area-vertex" "></div>
+
+        <br />
+        <!-- buttons to go to next/previous/submit quiz -->
+        <div id="nav-buttons-vertex">
+          <button id="previous-button-vertex" class="small-size">Previous</button>
+          <button id="next-button-vertex" class="small-size">Next</button>
+          <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
+          <button
+            id="submit-button-vertex"
+            class="small-size"
+            onclick="gradeVertexQuiz(false)"
+            hidden
+          >
+            Submit
+          </button>
+        </div>
+
+        <div id="results-area-vertex"></div>
+      </section>
+    </main>
+
+    <!-- connecting javascript file to this html page to add functionality/interactivity to the page -->
     <script src="../resources/app.js"></script>
   </body>
 </html>

@@ -24,9 +24,12 @@
   </head>
 
   <!-- what is shown on the page -->
-  <body class="first-color">
+  <body class="light-green">
+    <!-- semantic HTML to create what will appear on the top of every page (the header/navigation bar) -->
     <header>
+      <!-- NOTE - most elements on this page receive an animation delay inline-CSS styling like this one, as since each of these elements also receive the CSS class that causes them to fade in upon load, the delays allow for different elements to load in at different times since the page has loaded to give the illusion of a seamless reveal of the page to users -->
       <nav class="fade-in" style="animation-delay: 12s">
+        <!-- links to navigate to other html pages on the website -->
         <a class="nav-link" href="pages/explanation.html">Explanation</a>
         <a class="nav-link" href="pages/computation.html">Computation</a>
         <a class="nav-link" href="pages/practice.html">Practice</a>
@@ -34,30 +37,27 @@
       </nav>
     </header>
 
-    <h1 class="fade-in" style="animation-delay: 0.5s">
-      Are you struggling with <span class="fourth-color">quadratics</span>?
-    </h1>
-    <h3 class="fade-in" style="animation-delay: 3s">
-      or a better question ...
-    </h3>
-    <h1 class="fade-in" style="animation-delay: 4.6s">
-      Have you
-      <span class="fade-in" style="animation-delay: 6.2s"
-        ><i
-          style="
-            color: red;
-            font-family:
-              Impact, Haettenschweiler, &quot;Arial Narrow Bold&quot;,
-              sans-serif;
-          "
-          >ever</i
-        ></span
-      >
-      struggled with <span class="fourth-color">quadratics</span>?
-    </h1>
+    <!-- semantic HTML to create main body section of this home page -->
+    <main>
+      <!-- laying out the content to appear in the fade in animations -->
+      <h1 class="fade-in" style="animation-delay: 0.5s">
+        Are you struggling with <span class="dark-green">quadratics</span>?
+      </h1>
+      <h3 class="fade-in" style="animation-delay: 3s">
+        or a better question ...
+      </h3>
+      <h1 class="fade-in" style="animation-delay: 4.6s">
+        Have you
+        <!-- spans allow for inserting additional text into the page to be styled separately from the others, in this case the word ever compared to the rest of the text surrounding it -->
+        <span class="fade-in" style="animation-delay: 6.2s"
+          ><i id="ever-span">ever</i></span
+        >
+        struggled with <span class="dark-green">quadratics</span>?
+      </h1>
 
-    <h2 class="fade-in" style="animation-delay: 9s">
-      Lucky for you, I'm here.
-    </h2>
+      <h2 class="fade-in" style="animation-delay: 9s">
+        Lucky for you, I'm here.
+      </h2>
+    </main>
   </body>
 </html>

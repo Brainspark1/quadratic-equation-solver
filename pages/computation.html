@@ -1,10 +1,20 @@
 <!doctype html>
+<!-- what is not shown on the page -->
 <html lang="en">
   <head>
+    <!-- sets character encoding to ensure all text shows up properly -->
     <meta charset="UTF-8" />
+
+    <!-- allows page to be viewed on different devices initially zoomed at a normal amount -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- title of the page -->
     <title>Computation - Save My Quadratics Test</title>
+
+    <!-- linking my CSS file containing the code to style different html elements on this page -->
     <link rel="stylesheet" href="../resources/styles.css" />
+
+    <!-- API code taken from Google Fonts to load in custom Google Font for the CSS to make it look better -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,150 +22,167 @@
       rel="stylesheet"
     />
   </head>
-  <body class="first-color">
+
+  <!-- what is shown on the page -->
+  <body class="light-green">
+    <!-- semantic HTML to create what will appear on the top of every page (the header/navigation bar) -->
     <header>
       <nav>
+        <!-- links to navigate to other html pages on the website -->
         <a class="nav-link" href="explanation.html">Explanation</a>
+        <!-- this particular link receives the CSS class that styles it to be selected as well, as the user is currently on the page that is pointed to by this particular link -->
         <a class="clicked-nav" href="computation.html">Computation</a>
         <a class="nav-link" href="practice.html">Practice</a>
         <a class="nav-link" href="resources.html">Resources</a>
       </nav>
     </header>
 
-    <h2 class="medium-size">
-      See it to <span class="fourth-color">believe</span> it.
-    </h2>
+    <!-- semantic HTML to create main body section of this page -->
+    <main>
+      <h2 class="medium-size">
+        See it to <span class="dark-green">believe</span> it.
+      </h2>
 
-    <p>
-      If you haven't heard of this tool before, this is Desmos. It's a free
-      graphing calculator to plot various functions and see how they look. Try
-      it
-      <a class="fourth-color" href="https://www.desmos.com/calculator">here</a>!
-    </p>
+      <p>
+        If you haven't heard of this tool before, this is Desmos. It's a free
+        graphing calculator to plot various functions and see how they look. Try
+        it
+        <!-- linking the Desmos graphing calculator using a link anchor tag to allow users to easily expand Desmos into their full web browser if they want to look deeper into it -->
+        <a class="dark-green" href="https://www.desmos.com/calculator">here</a>!
+      </p>
 
-    <p>
-      To see these concepts in action, choose a quadratic form, plug in the
-      numbers, and look at the Desmos window above to see what it looks like.
-    </p>
+      <p>
+        To see these concepts in action, choose a quadratic form, plug in the
+        numbers, and look at the Desmos window above to see what it looks like.
+      </p>
 
-    <div id="calculator"></div>
+      <!-- the empty div with the id of calculator that the Desmos API loaded in using the script tag at the bottom of the HTML file looks for to embed its graphing calculator onto the page, as outlined under the Desmos API's website -->
+      <div id="calculator"></div>
 
-    <section id="comp-section">
-      <label class="small-size" for="form-select">Choose a form:</label>
-      <select id="form-select" class="very-small-size" name="form-select">
-        <option value="choose" selected>-- Select an option --</option>
-        <option value="standard">Standard Form</option>
-        <option value="vertex">Vertex Form</option>
-        <option value="factored">Factored Form</option>
-      </select>
+      <!-- semantic HTML used to style and space out the elements in this section for users in the CSS portion of the program -->
+      <section id="comp-section">
+        <!-- creating a dropdown menu and corresponding label to prompt users to select a form of quadratic to enter/compute -->
+        <label class="small-size" for="form-select">Choose a form:</label>
+        <select id="form-select" class="very-small-size" name="form-select">
+          <!-- this option has the selected attribute and thus starts off selected by default to again prompt users to select an option -->
+          <option value="choose" selected>-- Select an option --</option>
+          <option value="standard">Standard Form</option>
+          <option value="vertex">Vertex Form</option>
+          <option value="factored">Factored Form</option>
+        </select>
 
-      <!-- standard form -->
-      <div id="standard-div" style="margin-top: 30px" hidden>
-        <label class="very-small-size" for="input-a">a: </label>
-        <input
-          type="number"
-          name="a-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="input-a"
-        />
+        <!-- div necessary for the elements when the standard form option is selected to enter the necessary information - starts off hidden as needs to appear only when the standard form option is selected in the dropdown menu above -->
+        <div id="standard-div" class="comp-div" hidden>
+          <!-- three inputs and corresponding labels to allow users to enter the necessary information -->
+          <label class="very-small-size" for="input-a">a: </label>
+          <input
+            type="number"
+            name="a-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="input-a"
+          />
 
-        <label class="very-small-size" for="input-b">b: </label>
-        <input
-          type="number"
-          name="b-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="input-b"
-        />
+          <label class="very-small-size" for="input-b">b: </label>
+          <input
+            type="number"
+            name="b-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="input-b"
+          />
 
-        <label class="very-small-size" for="input-c">c: </label>
-        <input
-          type="number"
-          name="c-value"
-          class="very-small-size"
-          id="input-c"
-        />
-      </div>
+          <label class="very-small-size" for="input-c">c: </label>
+          <input
+            type="number"
+            name="c-value"
+            class="very-small-size"
+            id="input-c"
+          />
+        </div>
 
-      <!-- vertex form -->
-      <div id="vertex-div" style="margin-top: 30px" hidden>
-        <label class="very-small-size" for="vertex-a">a: </label>
-        <input
-          type="number"
-          name="a-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="vertex-a"
-        />
+        <!-- div necessary for the elements when the vertex form option is selected to enter the necessary information - starts off hidden as needs to appear only when the vertex form option is selected in the dropdown menu above -->
+        <div id="vertex-div" class="comp-div" hidden>
+          <!-- three inputs and corresponding labels to allow users to enter the necessary information -->
+          <label class="very-small-size" for="vertex-a">a: </label>
+          <input
+            type="number"
+            name="a-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="vertex-a"
+          />
 
-        <label class="very-small-size" for="vertex-h">h: </label>
-        <input
-          type="number"
-          name="h-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="vertex-h"
-        />
+          <label class="very-small-size" for="vertex-h">h: </label>
+          <input
+            type="number"
+            name="h-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="vertex-h"
+          />
 
-        <label class="very-small-size" for="vertex-k">k: </label>
-        <input
-          type="number"
-          name="k-value"
-          class="very-small-size"
-          id="vertex-k"
-        />
-      </div>
+          <label class="very-small-size" for="vertex-k">k: </label>
+          <input
+            type="number"
+            name="k-value"
+            class="very-small-size"
+            id="vertex-k"
+          />
+        </div>
 
-      <!-- factored form -->
-      <div id="factored-div" style="margin-top: 30px" hidden>
-        <label class="very-small-size" for="factored-a">a: </label>
-        <input
-          type="number"
-          name="a-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="factored-a"
-        />
+        <!-- div necessary for the elements when the factored form option is selected to enter the necessary information - starts off hidden as needs to appear only when the factored form option is selected in the dropdown menu above -->
+        <div id="factored-div" class="comp-div" hidden>
+          <!-- three inputs and corresponding labels to allow users to enter the necessary information -->
+          <label class="very-small-size" for="factored-a">a: </label>
+          <input
+            type="number"
+            name="a-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="factored-a"
+          />
 
-        <label class="very-small-size" for="factored-p">p: </label>
-        <input
-          type="number"
-          name="p-value"
-          style="margin-right: 25px"
-          class="very-small-size"
-          id="factored-p"
-        />
+          <label class="very-small-size" for="factored-p">p: </label>
+          <input
+            type="number"
+            name="p-value"
+            style="margin-right: 25px"
+            class="very-small-size"
+            id="factored-p"
+          />
 
-        <label class="very-small-size" for="factored-q">q: </label>
-        <input
-          type="number"
-          name="q-value"
-          class="very-small-size"
-          id="factored-q"
-        />
-      </div>
+          <label class="very-small-size" for="factored-q">q: </label>
+          <input
+            type="number"
+            name="q-value"
+            class="very-small-size"
+            id="factored-q"
+          />
+        </div>
 
+        <!-- adding additional spacing to separately elements from each other -->
+        <br />
+
+        <!-- button that when pressed performs the computation logic as defined in javascript - starts hidden as should only appear when a value is selected in the dropdown menu to allow users to solve -->
+        <button id="solve-button" class="small-size" hidden>Solve</button>
+      </section>
+
+      <!-- header displaying the solutions of the entered quadratic prompting useres to look down - starts hidden as should only appear when results are actually available to display -->
+      <h3 id="other-results" class="small-size" hidden>Solutions:</h3>
+
+      <!-- empty div element that displays the actual solutions to the entered quadratic above -->
+      <div id="solutions-div" class="very-small-size"></div>
       <br />
-      <button
-        id="solve-button"
-        class="small-size"
-        style="margin-top: 25px"
-        hidden
-      >
-        Solve
-      </button>
-    </section>
 
-    <h3 id="other-results" class="small-size" hidden>Solutions:</h3>
+      <!-- empty div element that displays the steps needed to find the solutions about to the entered quadratic -->
+      <div id="steps-div" class="very-small-size"></div>
+      <br />
+    </main>
 
-    <div id="solutions-div" class="very-small-size"></div>
-    <br />
-    <div id="steps-div" class="very-small-size"></div>
-    <br />
-    <!-- API from desmos website to use desmos graphing calculator - free key -->
+    <!-- script tag used to import the API from Desmos website to use Desmos graphing calculator, having set up a free key to do so -->
     <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=10ab9d3082b744e5bfd8ce5d8c1925ed"></script>
-
+    <!-- connecting javascript file to this html page to add functionality/interactivity to the page -->
     <script src="../resources/app.js"></script>
   </body>
 </html>

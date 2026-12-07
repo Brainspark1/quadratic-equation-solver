@@ -1,174 +1,249 @@
+/* helper classes to apply to a variety of HTML elements - when an element gets one of these classes, they will get its formatting property as well */
+
+/* defining custom light green to use for body/background color */
+.light-green {
+  background: #93e4c1;
+}
+
+/* defining custom dark green to use for text/individual highlights on the page */
+.dark-green {
+  color: #1f6f78;
+}
+
+/* medium font size */
+.medium-size {
+  font-size: 4rem;
+}
+
+/* small-ish medium font size */
+.medium-small-size {
+  font-size: 2.5rem;
+}
+
+/* smaller font size */
+.small-size {
+  font-size: 1.8rem;
+}
+
+/* smallest font size */
+.very-small-size {
+  font-size: 1.25rem;
+}
+
+/* setting the font styling to every element on the web pages */
 * {
-  text-align: center;
+  text-align: center; /* centering all text by default to look nice */
   font-family: "Lora"; /* font imported using the Google Font API */
 }
 
+/* adding left and right spacing between the content and edges of the screen for every page to separate the centered text content from the rest of the page */
 body {
   margin-left: 200px;
   margin-right: 200px;
 }
 
+/* setting additional extra spacing underneath the body element in the practice page to look nicer and separate the bottom vertex quiz content from the bottom of the screen */
 #practice-body {
   padding-bottom: 30px;
 }
 
+/* rounding the corners of every image on every page to look nicer */
 img {
   border-radius: 20px;
 }
 
+/* setting the titles on each page to a larger font */
 h1 {
   font-size: 6.75rem;
 }
 
-.fade-in {
-  animation: fadeIn 2s linear;
-  animation-fill-mode: forwards;
-
-  opacity: 0;
+/* setting paragraph text to a slighly larger font than usual */
+p {
+  font-size: 20px;
 }
 
-.first-color {
-  background: #93e4c1;
-}
+/* nav elements styling */
 
-.fourth-color {
-  color: #1f6f78;
-}
-
-.medium-size {
-  font-size: 4rem;
-}
-
-.medium-small-size {
-  font-size: 2.5rem;
-}
-
-.small-size {
-  font-size: 1.8rem;
-}
-
-.very-small-size {
-  font-size: 1.25rem;
-}
-
+/* adding top spacing above the nav bar on every page from the top of the screen to look nicer */
 nav {
   margin-top: 28px;
 }
 
+/* styling for the rest state of each navigation link in the nav bar header on each page */
 .nav-link {
   background: #118a7e;
   color: white;
   text-decoration: none;
-  padding: 10px 30px; /* 10 px inner space on top and bottom, 30 px inner space on left and right */
-  border-radius: 999px;
+  /* adding padding on every side to increase size of link to appear like a button */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 30px;
+  padding-right: 30px;
+  border-radius: 999px; /* very large border radius to curve each link in their rest state to appear like a pill-shape and not like a rectangle at all */
   margin-left: 30px;
 }
 
+/* upon hover, change the background color and text color to new green colors to indicate to users that they are hovering over the corresponding link */
 .nav-link:hover {
   background: #aaece6;
   color: #3baea0;
   text-decoration: none;
-  padding: 10px 30px; /* 10 px inner space on top and bottom, 30 px inner space on left and right */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 30px;
+  padding-right: 30px; /* 10 px inner space on top and bottom, 30 px inner space on left and right */
   border-radius: 999px;
 }
 
+/* for the nav link that is the one that is selected/the one corresponding to the current page, maintain the same color scheme as the changes on hover to again give users visual feedback of what has been correctly clicked */
 .clicked-nav {
   background: #aaece6;
   color: #3baea0;
   text-decoration: none;
-  padding: 10px 30px; /* 10 px inner space on top and bottom, 30 px inner space on left and right */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 30px;
+  padding-right: 30px; /* 10 px inner space on top and bottom, 30 px inner space on left and right */
   border-radius: 999px;
   margin-left: 30px;
 }
 
-/* custom alert CSS / popup - taken from geeks for geeks, modified by me to suit color scheme and sizing/position */
+/* styling for the home index page */
 
+/* class that when added to an element causes it to transition from transparent/no opacity to fully visible/full opacity by calling on a custom defined fade in animation defined below */
+.fade-in {
+  animation: fadeIn 2s; /* assigning the custom animation to elements with this fade in class such that it takes 2 seconds to occur */
+  animation-fill-mode: forwards; /* ensures that after the opacity property has been changed and the animation has been finished, the new changes made to the property of the element stays - ensures that once the opacity has been changed to full, the once transparent elements now remain visible */
+
+  opacity: 0; /* initially making all elements receiving this animation hidden/no opacity to animate/fade in later */
+}
+
+/* setting the font and color styling of the highlighted text on the welcome page to emphasize the word "ever" in a new standout font */
+#ever-span {
+  color: red;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+/* styling for the explanation page */
+
+/* custom alert CSS/popup - taken from geeks for geeks, modified by me to suit color scheme and sizing/position */
+
+/* class containing the styling for the actual alert box */
 .custom-alert {
-  /* hidden initially */
-  display: none;
-  position: fixed;
+  display: none; /* hidden initially/no display */
+  position: fixed; /* fixed position on the page to rest on top of existing content on the page */
+  /* starting the alert box to appear in the top corner and extend the entire available with and height to overlay over the entire screen */
   left: 0;
   top: 0;
+  /* taking up all available screen page space for the darker background to extend to the entire edges of the page */
   width: 100%;
   height: 100%;
+  /* black background color to separate the alert box when appeared from the rest of the page */
   background-color: rgba(
     0,
     0,
     0,
-    0.5
-  ); /* black background with half opacity causes for dimmed appearance */
+    0.5 /* alpha opacity value allows for dimmed background */
+  );
 }
 
+/* styling of the actual text content within the alert pop-up message */
 .custom-alert-content {
   background-color: #aaece6;
   color: #1f6f78;
   border-radius: 15px;
-  margin: 15% auto;
-  padding: 25px 35px;
+  /* positioning 15% of the alert box's height from the top and bottom edges of the alert box */
+  margin-top: 15%;
+  margin-bottom: 15%;
+  /* centering the element horizontally by equally splitting the remaining available space on either side of the element to the left and right edges of the alert box */
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 25px;
+  padding-bottom: 25px;
+  padding-left: 35px;
+  padding-right: 35px;
   width: 550px;
   position: relative; /* allows for alert message content to be positioned easily inside of the alert box without disrupting the framing of the other components inside - in other words, for positioning the close button to exist wherever the pop-up top right corner is, no matter the size of the box */
 }
 
-/* styling the close (×) button */
+/* styling the close (×) button for the alert box */
 #close {
-  position: absolute;
+  position: absolute; /* absolute positioning of the close buttom allows for it to be easily positioned from the edges of the alert box and stay there */
+  /* positioning the close buttom 10 pixels from the top and right of the edges of the alert box, or in other words the top right hand corner */
   top: 10px;
   right: 10px;
-  font-size: 32px;
-  font-weight: bold;
+
+  /* switching the user's mouse to a pointer cursor when the button is hovered over to give a visual cue that the buttom can be clicked to close the alert box */
   cursor: pointer;
 }
 
+/* class received by multiple span tags in the explanation text to open up a new custom alert box as defined above */
 .explanation {
-  text-decoration: underline dotted;
+  text-decoration: underline dotted; /* underlining each texts with dots and a custom green color to prompt users to click on the link and read the pop-up information */
   color: #1f6f78;
+
   /* mouse cursors becomes pointer icon to indicate to users that they can click */
   cursor: pointer;
 }
 
 /* locking down scrolling aspect when explanation pop-up is open */
 .no-scroll {
+  /* clips off any extra content for the element/alert box the class is added to, effectively preventing users scrolling when an alert box is open */
   overflow: hidden;
 }
 
+/* styling for the computation Desmos page */
+
+/* styling the div with the id selector of calculator that is used by the Desmos API to display the graphing calculator to users */
 #calculator {
   width: 1000px;
   height: 675px;
   border-radius: 20px;
   display: block;
-  margin: 0 auto; /* centering the element */
+  /* centering the element horizontally - auto tells browser to automatically calculate available space on left and right margins and distribute it to each side */
+  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 30px;
   border-radius: 20px;
   overflow: hidden; /* clipping off any extra parts of the div to allow its corners to be rounded */
 }
 
-p {
-  font-size: 20px;
-}
-
-.resource-section {
-  border: 6px solid #1f6f78; /* width, style, color */
-  padding: 8px 23px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-}
-
 #comp-section {
-  border: 6px solid #1f6f78; /* width, style, color */
+  border: 6px solid #1f6f78; /* giving the section a solid, thicker border with the custom dark green color to stand out */
   padding: 8px 23px;
   margin-bottom: 15px;
   border-radius: 8px;
 }
 
+/* adding top spacing/margin to the divs that appear when a certain form is selected in the dropdown menu on the page */
+.comp-div {
+  margin-top: 30px;
+}
+
+/* adding top spacing/margin to the solve/compute button on the page */
+#solve-button {
+  margin-top: 25px;
+}
+
+/* styling for the practice page */
+
+/* styling each of the sections to input conditions for quiz */
 #practice-input-section,
 #practice-input-section-vertex,
 #quiz-container {
-  border: 6px solid #1f6f78; /* width, style, color */
-  padding: 8px 23px;
+  border: 6px solid #1f6f78; /* giving the section a solid, thicker border with the custom dark green color to stand out */
+  /* adding internal/external padding and spacing too appear nicer */
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 23px;
+  padding-right: 23px;
   margin-bottom: 15px;
+  /* rounding the corners of the border */
   border-radius: 8px;
   width: 500px;
-  margin-left: auto; /* auto tells browser to automatically calculate available space on left and right margins and distribute it to each side - center alignment */
+
+  /* auto tells browser to automatically calculate available space on left and right margins and distribute it to each side - center alignment */
+  margin-left: auto;
   margin-right: auto;
 }
 
@@ -176,15 +251,46 @@ p {
   margin-left: 20px;
 }
 
+#results-area {
+  margin-top: 20px;
+}
+
+#timed,
+#timed-vertex {
+  width: 20px;
+  height: 20px;
+}
+
+/* styling for the additional resources page */
+
+.resource-section {
+  border: 6px solid #1f6f78; /* giving the section a solid, thicker border with the custom dark green color to stand out */
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 23px;
+  padding-right: 23px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+/* styling the div that holds the three additional resources sections together */
+#sections-div {
+  display: flex; /* activing flexbox layout to place each of the section elements held inside the div next to each other/on the same line */
+  justify-content: space-evenly; /* using the flexbox layout defined above to equally space the section elements next to each other to perfectly fill up all available space */
+}
+
+/* defining keyframe animations in order to animate and move elements around */
+/* keyframes lay out animations by stating what property should be at what part during the animation */
+
+/* animation to fade in an element */
+/* each keyframe animation is given a name to reference when set for a particular element selector */
 @keyframes fadeIn {
+  /* changing from a starting opacity of 0/not visible */
   from {
     opacity: 0;
   }
+  /* to a final opacity of 1/visible */
   to {
     opacity: 1;
   }
-}
-
-#results-area {
-  margin-top: 20px;
 }
