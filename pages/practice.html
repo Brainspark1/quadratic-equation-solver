@@ -140,6 +140,9 @@
         <div id="results-area"></div>
       </section>
 
+      <!-- horizontal line element that is used and styled to create a thick black line to separate the two sections of practice quizzes -->
+      <hr id="practice-line">
+
       <!-- ------ repeating the exact same logic for the vertex practice quiz instead of the solutions practice quiz, with each element having a different individual id selector to be handled independently in the javascript to add functionality to the quiz-->
 
       <h2 class="medium-small-size">Finding Vertex</h2>
@@ -192,6 +195,7 @@
         </div>
         <br />
 
+        <!-- unlike this button's counterpart for the finding solutions section, this button instead calls the startVertexQuiz method defined in the javascript portion of the code when pressed that fetches elements and handles problem creation differently -->
         <button
           class="small-size"
           id="start-button-vertex"
@@ -212,7 +216,8 @@
         <div id="nav-buttons-vertex">
           <button id="previous-button-vertex" class="small-size">Previous</button>
           <button id="next-button-vertex" class="small-size">Next</button>
-          <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
+          <!-- submit button initially hidden, appears on last question at end of quiz - passing in false into the gradeVertexQuiz method as not auto submission by out of time, to prompt users to answer all unanswered questions if needed -->
+           <!-- unlike this button's counterpart for the finding solutions section, this button instead calls the gradeVertexQuiz method defined in the javascript portion of the code when pressed that fetches elements and handles problem creation differently -->
           <button
             id="submit-button-vertex"
             class="small-size"

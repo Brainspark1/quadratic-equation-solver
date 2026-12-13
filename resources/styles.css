@@ -261,6 +261,14 @@ nav {
   height: 20px;
 }
 
+/* styling line element that separates the finding solutions and finding vertex practice quizzes on the practice page */
+#practice-line {
+  background-color: black; /* changing the color of the line to black - need to use background color as the element isn't a text object so color wouldn't change its styling */
+  height: 6px; /* increasing the width (height in this case) to be thicker */
+  border-radius: 40px; /* rounding the corners of the line */
+  margin-top: 50px; /* adding spacing on top to separate the line from the rest of the finding solutions quiz elements above it */
+}
+
 /* styling for the additional resources page */
 
 .resource-section {
