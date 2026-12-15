@@ -227,10 +227,11 @@ nav {
 
 /* styling for the practice page */
 
-/* styling each of the sections to input conditions for quiz */
+/* styling each of the sections to input conditions and see questions for the quiz */
 #practice-input-section,
 #practice-input-section-vertex,
-#quiz-container {
+#quiz-container,
+#quiz-container-vertex {
   border: 6px solid #1f6f78; /* giving the section a solid, thicker border with the custom dark green color to stand out */
   /* adding internal/external padding and spacing too appear nicer */
   padding-top: 8px;

@@ -374,7 +374,7 @@ if (solveButton && calculator) {
 
 // ----------------- logic for practice page -----------------
 
-// ----------------- logic for finding solutions quiz -----------------
+// ----------------- helper functions used for both quiz types -----------------
 
 // function to generate random integer using random number generator formatting from AP Computer Science A - no integer type-casting, so Math.floor() to round down like a truncated integer
 function getRandomInt(min, max) {
@@ -398,6 +398,28 @@ function gcf(a, b) {
   // return the greatest found gcf value following the loop above
   return gcf;
 }
+
+// function based completely off of logic learnt in AP Computer Science A to extract the decimal value from an inputted fractional value by the user
+function parseFractionalInput(input) {
+  // if a slash/fraction sign has been included in the response,
+  if (input.indexOf("/") >= 0) {
+    // get the index in the input string of the slash
+    const slashIndex = input.indexOf("/");
+
+    // get the part of the string leading up to/before the slash
+    const part1 = input.substring(0, slashIndex);
+    // get the part of the string going from/after the slash
+    const part2 = input.substring(slashIndex + 1);
+
+    // return the division of the decimal values of each part
+    return parseFloat(part1) / parseFloat(part2);
+  }
+
+  // otherwise if no slash was found, return the decimal version of the entered input
+  return parseFloat(input);
+}
+
+// ----------------- logic for finding solutions quiz -----------------
 
 // function to create and format quadratics problem based on passed in difficulty level, by generating roots and solving backwards using mathematic formulas and relationships to write out the full compressed standard form equation
 function createProblem(difficulty) {
@@ -728,8 +750,11 @@ function gradeQuiz(outOfTime) {
 
     // for every equation generated and stored in the global questions array for this past quiz,
     for (let i = 0; i < currentQuestions.length; i++) {
-      // if either of the inputted roots by the user is empty/doesn't exist,
-      if (userResponses[i].root1 === "" || userResponses[i].root2 === "") {
+      // if either of the inputted roots by the user is empty/doesn't exist - trim method removes all leading and ending spaces, ensuring that just entering a single space doesn't count as an answer,
+      if (
+        userResponses[i].root1.trim() === "" ||
+        userResponses[i].root2.trim() === ""
+      ) {
         // add one to the number of unanswered questions the user has
         unansweredCount++;
 
@@ -762,39 +787,22 @@ function gradeQuiz(outOfTime) {
   // clearing the timer running in the background up to this point using logic outlined in this w3schools page (https://www.w3schools.com/js/js_timers.asp)
   clearTimeout(timerId);
 
-  // for each loop functionality taken from w3schools (https://www.w3schools.com/jsref/jsref_foreach.asp) - runs through every problem and its corresponding index in the currentQuestions list to call the function to check each of their answers for each problem being iterated over using the loop
-  currentQuestions.forEach((problem, i) => checkAnswer(problem, i));
+  // for loop that runs through/iterates over every generated problem to check each of the users answers/inputs for the problem being iterated over
+  for (let i = 0; i < currentQuestions.length; i++) {
+    // passing the current problem and its corresponding index to the checkAnswer method to check the corresponding answer
+    checkAnswer(currentQuestions[i], i);
+  }
 
   // adding to the results area the necessary header with the score, and the built results html created below to display the correct and wrong inputted answers to questions as necessary - location.reload() reolads the practice page when clicked, allowing for users to return back to the creating a new quiz page if they want to quiz themselves again on this topic
   resultsArea.innerHTML = `<h3 class="medium-small-size">You got ${score} out of ${currentQuestions.length}!</h3>
     ${resultsHTML}
     <br />
 
-    <button onclick="location.reload()" class="small-size">New Quiz</button>
-  `;
+    <button onclick="location.reload()" class="small-size" style="margin-bottom: 15px;">New Quiz</button>
+  `; // inline css used on the new quiz button to add more margin/spacing under the button to separate it from the quiz container borders
 }
 
-// function based completely off of logic learnt in AP Computer Science A to extract the decimal value from an inputted fractional value by the user
-function parseFractionalInput(input) {
-  // if a slash/fraction sign has been included in the response,
-  if (input.indexOf("/") >= 0) {
-    // get the index in the input string of the slash
-    const slashIndex = input.indexOf("/");
-
-    // get the part of the string leading up to/before the slash
-    const part1 = input.substring(0, slashIndex);
-    // get the part of the string going from/after the slash
-    const part2 = input.substring(slashIndex + 1);
-
-    // return the division of the decimal values of each part
-    return parseFloat(part1) / parseFloat(part2);
-  }
-
-  // otherwise if no slash was found, return the decimal version of the entered input
-  return parseFloat(input);
-}
-
-// function to check the answer to the passed in problem and index - relying on the forEach method used above to use this function on every problem enerated in the list to check each of their answers
+// function to check the answer to the passed in problem and index - relying on the for loop used above to use this function on every problem generated in the list to check each of their answers
 function checkAnswer(problem, index) {
   // save the current answer to the current last question just in case before checking the answers
   saveCurrentAnswer();
@@ -817,7 +825,7 @@ function checkAnswer(problem, index) {
     returnRoots = [gottenRoot1, gottenRoot2];
   }
 
-  // for each question as used in the forEach loop,
+  // for each question as iterated via the above for loop,
 
   // set the current default state of the result to the question to showing that the answer was wrong
   let isCorrect = false;
@@ -968,7 +976,7 @@ function createVertexProblem(difficulty) {
   }
   // otherwise, if the user chose the difficulty to find the vertex from a quadratic in written in standard form,
   else if (difficulty === "find") {
-    // using the same standard form generation logic as the spicy difficulty level of the finding solutions practice quiz
+    // using the same standard form generation logic as the spicy difficulty level of the finding vertex practice quiz
 
     // basing the rest of the logic in this section off the general formula (p*x - num1)(x - num2) for one fractional root
 
@@ -1060,7 +1068,7 @@ const nextButtonVertex = document.getElementById("next-button-vertex");
 const submitButtonVertex = document.getElementById("submit-button-vertex");
 const timerDisplayVertex = document.getElementById("timer-display-vertex");
 
-// function called with on click in start button
+// function called with onclick in start button to start the finding vertex quiz
 function startVertexQuiz() {
   // getting necessary values to use from input fields declared above
   const numQuestions = parseInt(numQuestionsFieldVertex.value);
@@ -1069,7 +1077,7 @@ function startVertexQuiz() {
 
   if (difficultyLevel === "choose") {
     alert("Please select a difficulty level first!");
-    return; // stopping startQuiz() from running
+    return; // stopping startVertexQuiz() from running
   }
 
   if (isNaN(numQuestions) || numQuestions < 1) {
@@ -1090,7 +1098,7 @@ function startVertexQuiz() {
     userResponsesVertex[i] = { hValue: "", kValue: "" }; // empty slots for users answers for each question
   }
 
-  // changing GUI for users to interact with and see quis
+  // changing GUI for users to interact with and see quiz
   practiceInputSectionVertex.hidden = true; // getting rid of the section where users can enter questions once quiz has started
   quizContainerVertex.hidden = false;
   resultsAreaVertex.innerHTML = ""; // results area initially is blank to be filled with html formatted content later
@@ -1103,7 +1111,7 @@ function startVertexQuiz() {
   showVertexQuestion();
 }
 
-// function to show the question and if there are corresponding already inputted answers for the user
+// function to show the current question the user is on in their carousel, and if the user might have already entered answers that have been saved to reshow again when the user returns back to the question
 function showVertexQuestion() {
   const problem = currentQuestionsVertex[currentIndexVertex];
   const savedAnswer = userResponsesVertex[currentIndexVertex];
@@ -1139,13 +1147,13 @@ function showVertexQuestion() {
   }
 }
 
-// function to save the current inputted answers before going to new question
+// function to save the inputted answers to the current question before loading in a new question for the user
 function saveCurrentVertexAnswer() {
   // fields from the innerHTML of currentQuestionArea
   const hInput = document.getElementById("current-hValue");
   const kInput = document.getElementById("current-kValue");
 
-  // if both roots have been inputted, save them like before in dictionary
+  // if both the x and y coordinates of the vertex have been inputted, save them like before in dictionary
   if (hInput && kInput) {
     userResponsesVertex[currentIndexVertex] = {
       hValue: hInput.value,
@@ -1190,9 +1198,10 @@ function gradeVertexQuiz(outOfTime) {
     let unansweredQuestions = "";
 
     for (let i = 0; i < currentQuestionsVertex.length; i++) {
+      // if either of the inputted roots by the user is empty/doesn't exist - trim method removes all leading and ending spaces, ensuring that just entering a single space doesn't count as an answer
       if (
-        userResponsesVertex[i].hValue === "" ||
-        userResponsesVertex[i].kValue === ""
+        userResponsesVertex[i].hValue.trim() === "" ||
+        userResponsesVertex[i].kValue.trim() === ""
       ) {
         unansweredCount++;
 
@@ -1220,18 +1229,22 @@ function gradeVertexQuiz(outOfTime) {
 
   clearTimeout(timerIdVertex);
 
-  // for each loop functionality taken from w3schools - runs through every problem and its corresponding index in the currentQuestions list to call the function to check each of their answers for each problem being iterated over using the loop
-  currentQuestionsVertex.forEach((problem, i) => checkVertexAnswer(problem, i));
+  // for loop that runs through/iterates over every generated problem to check each of the users answers/inputs for the problem being iterated over
+  for (let i = 0; i < currentQuestionsVertex.length; i++) {
+    // passing the current problem and its corresponding index to the checkAnswer method to check the corresponding answer
+    checkVertexAnswer(currentQuestionsVertex[i], i);
+  }
 
   // location.reload() method reloads the current HTML webpage, as taken from stackoverflow
   resultsAreaVertex.innerHTML = `<h3 class="medium-small-size">You got ${scoreVertex} out of ${currentQuestionsVertex.length}!</h3>
     ${resultsHTMLVertex}
     <br />
 
-    <button onclick="location.reload()" class="small-size">New Quiz</button>
-  `;
+    <button onclick="location.reload()" class="small-size" style="margin-bottom: 15px;">New Quiz</button>
+  `; // inline css used on the new quiz button to add more margin/spacing under the button to separate it from the quiz container borders
 }
 
+// function to check the answer to the passed in problem and index - relying on the for loop used above to use this function on every problem generated in the list to check each of their answers
 function checkVertexAnswer(problem, index) {
   saveCurrentVertexAnswer();
 
@@ -1271,7 +1284,7 @@ function checkVertexAnswer(problem, index) {
 
 let timerIdVertex; // stores unique identification for the started timer in the start timer method to allow for using the clearTimeout method to end the corresponding timer with this identification
 
-// custom timer function that runs until remaining time is 0, then stops
+// timer function with timeout logic from w3schools and custom counting logic just in seconds that runs until remaining time is 0, then stops (https://www.w3schools.com/js/js_timers.asp)
 function startVertexQuizTimer(durationInSeconds) {
   let timeRemaining = durationInSeconds;
   let firstDigitSeconds;
